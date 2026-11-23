@@ -1,5 +1,7 @@
 package com.medsal15.data;
 
+import java.util.Map.Entry;
+
 import com.medsal15.ExtraStuck;
 import com.medsal15.compat.alchemyexpanded.items.AEESItems;
 import com.medsal15.compat.create.items.CreateESItems;
@@ -394,18 +396,9 @@ public final class ESItemModelProvider extends ItemModelProvider {
         // Visions
         modelVision(ESItems.VISION_BLANK, "blank");
         modelVision(ESItems.VISION_DULL, "dull");
-        modelVision(ESItems.VISION_SPACE, EnumAspect.SPACE);
-        modelVision(ESItems.VISION_TIME, EnumAspect.TIME);
-        modelVision(ESItems.VISION_MIND, EnumAspect.MIND);
-        modelVision(ESItems.VISION_HEART, EnumAspect.HEART);
-        modelVision(ESItems.VISION_HOPE, EnumAspect.HOPE);
-        modelVision(ESItems.VISION_RAGE, EnumAspect.RAGE);
-        modelVision(ESItems.VISION_BREATH, EnumAspect.BREATH);
-        modelVision(ESItems.VISION_BLOOD, EnumAspect.BLOOD);
-        modelVision(ESItems.VISION_LIFE, EnumAspect.LIFE);
-        modelVision(ESItems.VISION_DOOM, EnumAspect.DOOM);
-        modelVision(ESItems.VISION_LIGHT, EnumAspect.LIGHT);
-        modelVision(ESItems.VISION_VOID, EnumAspect.VOID);
+        for (Entry<EnumAspect, DeferredItem<Item>> pair : ESItems.VISIONS.entrySet()) {
+            modelVision(pair.getValue(), pair.getKey());
+        }
         // Misc
         basicItem(ESItems.TWO_OF_HEARTS.get());
         basicItem(ESItems.TWO_OF_DIAMONDS.get());

@@ -2,6 +2,7 @@ package com.medsal15.items;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -970,6 +971,11 @@ public final class ESItems {
                     .set(ESDestroyBlockEffects::buffOnDoorBreak),
             new MSItemProperties().durability(500)));
     // #endregion Axes
+    // #region Pick Axes
+    // TODO diamond pick axe (pickaxe & axe)
+    // TODO netherite pick axe (pickaxe & axe)
+    // TODO emerald pick axe (pickaxe & axe)
+    // #endregion Pick Axes
 
     // #region Cards
     public static final DeferredItem<Item> TWO_OF_HEARTS = ITEMS.register("two_of_hearts", () -> new WeaponItem(
@@ -1014,36 +1020,11 @@ public final class ESItems {
     public static final DeferredItem<Item> THERMAL_RING = ITEMS.registerItem("thermal_ring", Item::new,
             new Item.Properties().stacksTo(1));
 
-    // #region Visions
     public static final DeferredItem<Item> VISION_BLANK = ITEMS.registerItem("vision_blank", UntunedVisionItem::new,
             new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> VISION_DULL = ITEMS.registerItem("vision_dull",
             p -> new VisionItem(p.stacksTo(1)));
-    public static final DeferredItem<Item> VISION_SPACE = ITEMS.registerItem("vision_space",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.SPACE));
-    public static final DeferredItem<Item> VISION_TIME = ITEMS.registerItem("vision_time",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.TIME));
-    public static final DeferredItem<Item> VISION_MIND = ITEMS.registerItem("vision_mind",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.MIND));
-    public static final DeferredItem<Item> VISION_HEART = ITEMS.registerItem("vision_heart",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.HEART));
-    public static final DeferredItem<Item> VISION_HOPE = ITEMS.registerItem("vision_hope",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.HOPE));
-    public static final DeferredItem<Item> VISION_RAGE = ITEMS.registerItem("vision_rage",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.RAGE));
-    public static final DeferredItem<Item> VISION_BREATH = ITEMS.registerItem("vision_breath",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.BREATH));
-    public static final DeferredItem<Item> VISION_BLOOD = ITEMS.registerItem("vision_blood",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.BLOOD));
-    public static final DeferredItem<Item> VISION_LIFE = ITEMS.registerItem("vision_life",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.LIFE));
-    public static final DeferredItem<Item> VISION_DOOM = ITEMS.registerItem("vision_doom",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.DOOM));
-    public static final DeferredItem<Item> VISION_LIGHT = ITEMS.registerItem("vision_light",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.LIGHT));
-    public static final DeferredItem<Item> VISION_VOID = ITEMS.registerItem("vision_void",
-            p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), EnumAspect.VOID));
-    // #endregion Visions
+    public static final Map<EnumAspect, DeferredItem<Item>> VISIONS;
     // #endregion Curios
     // #endregion Tools
 
@@ -1372,6 +1353,13 @@ public final class ESItems {
     // #endregion Blocks
 
     static {
+        // Visions
+        VISIONS = new EnumMap<>(EnumAspect.class);
+        for (EnumAspect aspect : EnumAspect.values()) {
+            VISIONS.put(aspect, ITEMS.registerItem("vision_" + aspect.name().toLowerCase(),
+                    p -> new VisionItem(p.stacksTo(1).rarity(Rarity.RARE), aspect)));
+        }
+
         // Patchouli Compat
         if (ESCompatUtils.isLoaded("patchouli")) {
             GUIDE = ITEMS.register("guide", com.medsal15.compat.patchouli.items.GuideItem::new);
@@ -1579,18 +1567,7 @@ public final class ESItems {
         ArrayList<DeferredItem<Item>> list = new ArrayList<>();
 
         list.add(VISION_DULL);
-        list.add(VISION_SPACE);
-        list.add(VISION_TIME);
-        list.add(VISION_MIND);
-        list.add(VISION_HEART);
-        list.add(VISION_HOPE);
-        list.add(VISION_RAGE);
-        list.add(VISION_BREATH);
-        list.add(VISION_BLOOD);
-        list.add(VISION_LIFE);
-        list.add(VISION_DOOM);
-        list.add(VISION_LIGHT);
-        list.add(VISION_VOID);
+        list.addAll(VISIONS.values());
 
         return list;
     }

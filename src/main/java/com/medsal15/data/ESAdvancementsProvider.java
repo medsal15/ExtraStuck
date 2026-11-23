@@ -1,6 +1,7 @@
 package com.medsal15.data;
 
 import java.util.List;
+import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -9,6 +10,7 @@ import javax.annotation.Nonnull;
 import com.medsal15.ExtraStuck;
 import com.medsal15.items.ESItems;
 import com.mraof.minestuck.Minestuck;
+import com.mraof.minestuck.player.EnumAspect;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -23,8 +25,10 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 public class ESAdvancementsProvider implements AdvancementProvider.AdvancementGenerator {
     public static final String EXTRA_MODI = "extrastuck.extra_modi";
@@ -65,26 +69,20 @@ public class ESAdvancementsProvider implements AdvancementProvider.AdvancementGe
                         InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.CRAFTING_MODUS_CARD.asItem()))
                 .requirements(AdvancementRequirements.Strategy.AND)
                 .save(saver, ExtraStuck.modid(EXTRA_MODI).toString());
-        @SuppressWarnings({ "unused", "removal" })
-        AdvancementHolder visionary = Advancement.Builder.advancement()
+        @SuppressWarnings({ "removal" })
+        var visionaryBuilder = Advancement.Builder.advancement()
                 .parent(Minestuck.id("minestuck/legendary_weapon"))
                 .display(ESItems.VISION_BLANK, Component.translatable(title(VISIONARY)),
                         Component.translatable(desc(VISIONARY)), null, AdvancementType.CHALLENGE,
                         true, true, true)
                 .addCriterion("blank", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_BLANK.asItem()))
-                .addCriterion("dull", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_DULL.asItem()))
-                .addCriterion("space", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_SPACE.asItem()))
-                .addCriterion("time", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_TIME.asItem()))
-                .addCriterion("mind", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_MIND.asItem()))
-                .addCriterion("heart", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_HEART.asItem()))
-                .addCriterion("hope", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_HOPE.asItem()))
-                .addCriterion("rage", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_RAGE.asItem()))
-                .addCriterion("breath", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_BREATH.asItem()))
-                .addCriterion("blood", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_BLOOD.asItem()))
-                .addCriterion("life", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_LIFE.asItem()))
-                .addCriterion("doom", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_DOOM.asItem()))
-                .addCriterion("light", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_LIGHT.asItem()))
-                .addCriterion("void", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_VOID.asItem()))
+                .addCriterion("dull", InventoryChangeTrigger.TriggerInstance.hasItems(ESItems.VISION_DULL.asItem()));
+        for (Entry<EnumAspect, DeferredItem<Item>> pair : ESItems.VISIONS.entrySet()) {
+            visionaryBuilder = visionaryBuilder.addCriterion(pair.getKey().name().toLowerCase(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(pair.getValue().asItem()));
+        }
+        @SuppressWarnings({ "unused" })
+        AdvancementHolder visionary = visionaryBuilder
                 .requirements(AdvancementRequirements.Strategy.AND)
                 .save(saver, ExtraStuck.modid(VISIONARY).toString());
     }

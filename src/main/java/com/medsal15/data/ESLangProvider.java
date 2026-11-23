@@ -35,6 +35,7 @@ import com.mraof.minestuck.computer.ProgramType;
 import com.mraof.minestuck.computer.ProgramTypes;
 import com.mraof.minestuck.data.MinestuckLanguageProvider;
 import com.mraof.minestuck.entity.MSAttributes;
+import com.mraof.minestuck.player.EnumAspect;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -705,18 +706,18 @@ public final class ESLangProvider extends MinestuckLanguageProvider {
         addItemTooltip(ESItems.VISION_BLANK, "It resonates with you");
         addItem(ESItems.VISION_DULL, "Dull Vision");
         addItemTooltip(ESItems.VISION_DULL, "It is no longer resonating");
-        addItem(ESItems.VISION_SPACE, "Kosmos Vision");
-        addItem(ESItems.VISION_TIME, "Khronos Vision");
-        addItem(ESItems.VISION_MIND, "Menos Vision");
-        addItem(ESItems.VISION_HEART, "Kardia Vision");
-        addItem(ESItems.VISION_HOPE, "Elpis Vision");
-        addItem(ESItems.VISION_RAGE, "Lussa Vision");
-        addItem(ESItems.VISION_BREATH, "Pnoe Vision");
-        addItem(ESItems.VISION_BLOOD, "Haima Vision");
-        addItem(ESItems.VISION_LIFE, "Zoe Vision");
-        addItem(ESItems.VISION_DOOM, "Moira Vision");
-        addItem(ESItems.VISION_LIGHT, "Phoster Vision");
-        addItem(ESItems.VISION_VOID, "Adeios Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.SPACE), "Kosmos Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.TIME), "Khronos Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.MIND), "Menos Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.HEART), "Kardia Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.HOPE), "Elpis Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.RAGE), "Lussa Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.BREATH), "Pnoe Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.BLOOD), "Haima Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.LIFE), "Zoe Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.DOOM), "Moira Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.LIGHT), "Phoster Vision");
+        addItem(ESItems.VISIONS.get(EnumAspect.VOID), "Adeios Vision");
         // Cards
         addItem(ESItems.TWO_OF_HEARTS, "Two of Hearts");
         addItem(ESItems.TWO_OF_DIAMONDS, "Two of Diamonds");
