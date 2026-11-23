@@ -28,6 +28,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.CuriosCapability;
@@ -45,9 +46,7 @@ public class CuriosCapabilities {
             public void curioTick(SlotContext slotContext) {
                 visionTick(slotContext);
             };
-        }, ESItems.VISION_SPACE, ESItems.VISION_TIME, ESItems.VISION_MIND, ESItems.VISION_HEART, ESItems.VISION_HOPE,
-                ESItems.VISION_RAGE, ESItems.VISION_BREATH, ESItems.VISION_BLOOD, ESItems.VISION_LIFE,
-                ESItems.VISION_DOOM, ESItems.VISION_LIGHT, ESItems.VISION_VOID);
+        }, (ESItems.VISIONS.values().toArray(new ItemLike[ESItems.VISIONS.size()])));
 
         event.registerItem(CuriosCapability.ITEM, (stack, context) -> new ICurio() {
             public ItemStack getStack() {

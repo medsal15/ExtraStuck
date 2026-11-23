@@ -39,20 +39,7 @@ public class UntunedVisionItem extends Item {
                     player.sendSystemMessage(Component.translatable(ESLangProvider.VISION_TUNE_POWERLESS));
                 } else if (otitle.isPresent()) {
                     Title title = otitle.get();
-                    Holder<Item> item = switch (title.heroAspect()) {
-                        case SPACE -> ESItems.VISION_SPACE;
-                        case TIME -> ESItems.VISION_TIME;
-                        case MIND -> ESItems.VISION_MIND;
-                        case HEART -> ESItems.VISION_HEART;
-                        case HOPE -> ESItems.VISION_HOPE;
-                        case RAGE -> ESItems.VISION_RAGE;
-                        case BREATH -> ESItems.VISION_BREATH;
-                        case BLOOD -> ESItems.VISION_BLOOD;
-                        case LIFE -> ESItems.VISION_LIFE;
-                        case DOOM -> ESItems.VISION_DOOM;
-                        case LIGHT -> ESItems.VISION_LIGHT;
-                        case VOID -> ESItems.VISION_VOID;
-                    };
+                    Holder<Item> item = ESItems.VISIONS.get(title.heroAspect());
                     result = new ItemStack(item, 1, stack.getComponentsPatch());
                     message = Component.translatable(ESLangProvider.VISION_TUNE);
                 } else if (!ConfigServer.VISION_TUNING_SAFE.getAsBoolean()) {
