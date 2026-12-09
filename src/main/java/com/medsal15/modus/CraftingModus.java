@@ -29,7 +29,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.fml.LogicalSide;
 
-//TODO verify recipes on load/reload
 public class CraftingModus extends Modus {
     /** Cards available */
     protected int size;
@@ -46,9 +45,14 @@ public class CraftingModus extends Modus {
     @Override
     public void readFromNBT(CompoundTag nbt, Provider provider) {
         size = nbt.getInt("size");
+        int recipeCount;
+        if (nbt.contains("recipeCount", Tag.TAG_ANY_NUMERIC))
+            recipeCount = nbt.getInt("recipeCount");
+        else
+            recipeCount = size / 10;
         list = NonNullList.create();
 
-        for (int i = 0; i < size / 10; i++) {
+        for (int i = 0; i < recipeCount; i++) {
             if (nbt.contains("recipe" + i, Tag.TAG_COMPOUND))
                 list.add(CraftingModusRecipe.parse(provider, nbt.getCompound("recipe" + i)).orElseThrow());
             else
@@ -65,6 +69,7 @@ public class CraftingModus extends Modus {
     @Override
     public CompoundTag writeToNBT(CompoundTag nbt, Provider provider) {
         nbt.putInt("size", size);
+        nbt.putInt("recipeCount", list.size());
 
         for (int i = 0; i < list.size(); i++) {
             nbt.put("recipe" + i, list.get(i).save(provider));
@@ -107,7 +112,7 @@ public class CraftingModus extends Modus {
     @Override
     public ItemStack getItem(ServerPlayer player, int slot, boolean asCard) {
         if (slot == CaptchaDeckHandler.EMPTY_CARD) {
-            if (list.size() * 10 < size) {
+            if (remainingCards() > 0) {
                 size--;
                 markDirty();
                 return MSItems.CAPTCHA_CARD.toStack();
@@ -195,7 +200,11 @@ public class CraftingModus extends Modus {
     }
 
     public int remainingCards() {
-        return size - list.size() * 10;
+        int size = this.size;
+        for (CraftingModusRecipe recipe : list) {
+            size -= recipe.size();
+        }
+        return size;
     }
 
     public NonNullList<CraftingModusRecipe> getRecipes() {
@@ -207,9 +216,11 @@ public class CraftingModus extends Modus {
     }
 
     public void addRecipe(CraftingModusRecipe recipe) {
-        list.add(recipe);
-        changed = true;
-        markDirty();
+        if (remainingCards() >= recipe.size()) {
+            list.add(recipe);
+            changed = true;
+            markDirty();
+        }
     }
 
     protected boolean canCraftRecipe(ServerPlayer player, CraftingModusRecipe recipe) {
@@ -296,6 +307,10 @@ public class CraftingModus extends Modus {
                     return true;
             }
             return false;
+        }
+
+        public int size() {
+            return ingredients.width() * ingredients.height() + 1;
         }
     }
 }
