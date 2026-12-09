@@ -1,0 +1,10 @@
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:diamond": 555,
+    "minestuck:gold": 1111
+  },
+  "ingredient": {
+    "item": "extrastuck:golden_die"
+  }
+}

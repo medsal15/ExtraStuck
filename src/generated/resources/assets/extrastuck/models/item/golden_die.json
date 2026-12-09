@@ -1,0 +1,11 @@
+{
+  "parent": "extrastuck:item/base_die",
+  "textures": {
+    "1": "extrastuck:item/dice/gold/one",
+    "2": "extrastuck:item/dice/gold/two",
+    "3": "extrastuck:item/dice/gold/three",
+    "4": "extrastuck:item/dice/gold/four",
+    "5": "extrastuck:item/dice/gold/five",
+    "6": "extrastuck:item/dice/gold/six"
+  }
+}

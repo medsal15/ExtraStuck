@@ -178,6 +178,7 @@ public final class ESItemModelProvider extends ItemModelProvider {
         handheldItem(ESItems.CAN_DIE.get());
         handheldItem(ESItems.INFINI_DIE.get());
         handheldItem(ESItems.JACKPOT.get());
+        modelDie(ESItems.GOLDEN_DIE, "item/dice/gold");
         // Clubs
         handheldItem(ESItems.SILVER_BAT.get());
         handheldItem(ESItems.GOLDEN_PAN.get());

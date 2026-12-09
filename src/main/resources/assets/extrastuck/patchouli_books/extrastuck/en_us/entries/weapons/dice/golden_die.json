@@ -1,0 +1,20 @@
+{
+    "name": "Golden Die",
+    "icon": "extrastuck:golden_die",
+    "category": "extrastuck:dice",
+    "sortnum": 1,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": {
+                "item": "extrastuck:golden_die"
+            },
+            "text": "It's just a block of gold with small diamonds on it.$(br2)$(3)$(l)Special:$() Has a chance to deal up to 10 extra damage."
+        },
+        {
+            "type": "extrastuck:combination",
+            "text": "Combine a Dice and a Gold Coin in a Punch Designix.",
+            "recipe": "extrastuck:combinations/golden_die"
+        }
+    ]
+}
