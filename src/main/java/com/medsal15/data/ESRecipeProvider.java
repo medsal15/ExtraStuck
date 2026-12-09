@@ -470,6 +470,13 @@ public final class ESRecipeProvider extends RecipeProvider {
                 .grist(GristTypes.GOLD, 777).grist(GristTypes.DIAMOND, 333)
                 .grist(GristTypes.GARNET, 333).grist(GristTypes.AMETHYST, 333)
                 .build(output);
+
+        CombinationRecipeBuilder.of(ESItems.GOLDEN_DIE)
+                .input(MSItems.DICE).or().input(ESItems.GOLD_COIN)
+                .build(output);
+        GristCostRecipeBuilder.of(ESItems.GOLDEN_DIE)
+                .grist(GristTypes.GOLD, 1111).grist(GristTypes.DIAMOND, 555)
+                .build(output);
         // #endregion Dice
 
         // #region Clubs

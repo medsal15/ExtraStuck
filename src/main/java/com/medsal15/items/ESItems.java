@@ -478,6 +478,12 @@ public final class ESItems {
                             .set(ESItemTypes.DICE_TOOL)
                             .add(ESHitEffects::jackpotEffect),
                     new MSItemProperties().durability(1326)));
+    public static final DeferredItem<Item> GOLDEN_DIE = ITEMS.register("golden_die",
+            () -> new WeaponItem(
+                    new WeaponItem.Builder(Tiers.GOLD, 3, -3F).efficiency(1F)
+                            .set(ESItemTypes.DICE_TOOL)
+                            .add(ESHitEffects.randomDamage(10)),
+                    new MSItemProperties().durability(Tiers.DIAMOND.getUses())));
     // #endregion Dice
     // #region Clubs
     public static final DeferredItem<Item> SILVER_BAT = ITEMS.register("silver_bat",
@@ -1649,6 +1655,7 @@ public final class ESItems {
         list.add(CAN_DIE);
         list.add(JACKPOT);
         list.add(INFINI_DIE);
+        list.add(GOLDEN_DIE);
         // Clubs
         list.add(SILVER_BAT);
         list.add(GOLDEN_PAN);

@@ -374,6 +374,8 @@ public final class ESLangProvider extends MinestuckLanguageProvider {
         add(JACKPOT_ROLLED_4, "Heart");
         add(JACKPOT_ROLLED_5, "Diamond");
         add(JACKPOT_ROLLED_6, "Seven");
+        addItem(ESItems.GOLDEN_DIE, "Golden Die");
+        addItemTooltip(ESItems.GOLDEN_DIE, "It has diamonds!");
         // Clubs
         addItem(ESItems.SILVER_BAT, "Silver Bat");
         addItemTooltip(ESItems.SILVER_BAT, "Purify all your enemies");
