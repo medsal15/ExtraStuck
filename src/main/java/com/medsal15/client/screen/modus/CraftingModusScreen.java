@@ -53,7 +53,7 @@ public class CraftingModusScreen extends BaseModusScreen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        addRecipeButton.active = modus.remainingCards() >= 10;
+        addRecipeButton.active = modus.remainingCards() >= 2;
 
         super.render(guiGraphics, mouseX, mouseY, partialTick);
     }
@@ -68,11 +68,12 @@ public class CraftingModusScreen extends BaseModusScreen {
 
         cards.clear();
         int start = Math.max(5, (mapWidth - (recipes.size() * CARD_WIDTH * 5 + (recipes.size() - 1) * 5)) / 2);
+        int x = 2;
         for (int i = 0; i < recipes.size(); i++) {
-            int x = start + i * 5 * CARD_WIDTH + 5;
+            final CraftingModusRecipe recipe = recipes.get(i);
             int y = (mapHeight - CARD_HEIGHT) / 3;
-            cards.addAll(
-                    getRecipeCards(recipes.get(i), i, x, y));
+            cards.addAll(getRecipeCards(recipe, i, start + x * CARD_WIDTH + 5, y));
+            x += recipe.ingredients.width() + 2;
         }
 
         if (modus.remainingCards() > 0) {
@@ -89,18 +90,19 @@ public class CraftingModusScreen extends BaseModusScreen {
         List<GuiCard> cards = new ArrayList<>();
 
         CraftingInput ingredients = recipe.ingredients;
-        for (int row = 0; row < 3; row++)
-            for (int col = 0; col < 3; col++) {
+        final int width = ingredients.width(), height = ingredients.height();
+        for (int row = 0; row < width; row++)
+            for (int col = 0; col < height; col++) {
                 int xPos = x + row * CARD_WIDTH;
-                int yPos = y + col * CARD_HEIGHT;
-                int i = row + col * 3;
+                int yPos = y + col * CARD_HEIGHT + CARD_HEIGHT / 2 * (3 - height);
+                CraftingCardTexture i = CraftingCardTexture.getTexture(row, col, width, height);
                 ItemStack item = ItemStack.EMPTY;
-                if (row < ingredients.width() && col < ingredients.height())
+                if (row < width && col < height)
                     item = ingredients.getItem(row, col);
                 cards.add(new CraftingCard(item, this, index, xPos, yPos, i));
             }
 
-        cards.add(new GuiCard(recipe.result, this, index, x + 3 * CARD_WIDTH, y + CARD_HEIGHT));
+        cards.add(new GuiCard(recipe.result, this, index, x + width * CARD_WIDTH, y + CARD_HEIGHT));
 
         return cards;
     }
@@ -108,7 +110,7 @@ public class CraftingModusScreen extends BaseModusScreen {
     @Override
     public int getCardTextureX(@Nonnull GuiCard card) {
         if (card instanceof CraftingCard craftingCard) {
-            return craftingCard.position % 3 * CARD_WIDTH;
+            return craftingCard.position.x * CARD_WIDTH;
         }
         if (card instanceof ModusSizeCard) {
             return 3 * CARD_WIDTH;
@@ -119,7 +121,7 @@ public class CraftingModusScreen extends BaseModusScreen {
     @Override
     public int getCardTextureY(@Nonnull GuiCard card) {
         if (card instanceof CraftingCard craftingCard) {
-            return (Math.floorDiv(craftingCard.position, 3) + 1) * CARD_HEIGHT;
+            return craftingCard.position.y * CARD_HEIGHT;
         }
         if (card instanceof ModusSizeCard) {
             return 1 * CARD_HEIGHT;
@@ -127,11 +129,80 @@ public class CraftingModusScreen extends BaseModusScreen {
         return super.getCardTextureY(card);
     }
 
+    public static enum CraftingCardTexture {
+        // 3x3 grid
+        TOP_LEFT(0, 1),
+        TOP_MIDDLE(1, 1),
+        TOP_RIGHT(2, 1),
+        CENTER_LEFT(0, 2),
+        CENTER_MIDDLE(1, 2),
+        CENTER_RIGHT(2, 2),
+        BOTTOM_LEFT(0, 3),
+        BOTTOM_MIDDLE(1, 3),
+        BOTTOM_RIGHT(2, 3),
+        // Single
+        SINGLE(3, 1),
+        // Row
+        LEFT(3, 2),
+        MIDDLE(4, 2),
+        RIGHT(5, 2),
+        // Column
+        TOP(6, 1),
+        CENTER(6, 2),
+        BOTTOM(6, 3);
+
+        public final int x, y;
+
+        private CraftingCardTexture(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        public static CraftingCardTexture getTexture(int row, int col, int width, int height) {
+            if (width == 1 && height == 1)
+                return SINGLE;
+            if (width == 1) {
+                if (col == 0)
+                    return TOP;
+                if (col == height - 1)
+                    return BOTTOM;
+                return CENTER;
+            }
+            if (height == 1) {
+                if (row == 0)
+                    return LEFT;
+                if (row == width - 1)
+                    return RIGHT;
+                return MIDDLE;
+            }
+            if (row == 0) {
+                if (col == 0)
+                    return TOP_LEFT;
+                if (col == height - 1)
+                    return BOTTOM_LEFT;
+                return CENTER_LEFT;
+            }
+            if (row == width - 1) {
+                if (col == 0)
+                    return TOP_RIGHT;
+                if (col == height - 1)
+                    return BOTTOM_RIGHT;
+                return CENTER_RIGHT;
+            }
+            if (col == 0)
+                return TOP_MIDDLE;
+            if (col == height - 1)
+                return BOTTOM_MIDDLE;
+
+            return CENTER_MIDDLE;
+        }
+    }
+
     public class CraftingCard extends GuiCard {
         /** 0-8 for crafting grid */
-        private final int position;
+        private final CraftingCardTexture position;
 
-        public CraftingCard(ItemStack item, SylladexScreen gui, int index, int x, int y, int position) {
+        public CraftingCard(ItemStack item, SylladexScreen gui, int index, int x, int y, CraftingCardTexture position) {
             super(item, gui, index, x, y);
 
             this.position = position;
