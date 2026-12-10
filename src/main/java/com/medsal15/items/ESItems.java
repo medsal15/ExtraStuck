@@ -146,6 +146,7 @@ import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.Unbreakable;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
@@ -164,7 +165,7 @@ public final class ESItems {
                     new ESShield.Builder()
                             .addBlock(IBlock.replace(ESItems.FLAME_SHIELD,
                                     DamageTypeTags.IS_FIRE))
-                            .setRepairMaterial(stack -> stack.is(ItemTags.PLANKS)),
+                            .setRepairMaterial(Ingredient.of(ItemTags.PLANKS)),
                     p.durability(80)));
     public static final DeferredItem<Item> HALT_SHIELD = ITEMS.registerItem("halt_shield",
             p -> new ESShield(
@@ -172,7 +173,7 @@ public final class ESItems {
                             .addBlock(IBlock.turn(180)),
                     p.durability(243)));
     public static final DeferredItem<Item> NON_CONTACT_CONTRACT = ITEMS.registerItem("non_contact_contract",
-            p -> new ESShield(new ESShield.Builder().setRepairMaterial(stack -> stack.is(Items.PAPER)),
+            p -> new ESShield(new ESShield.Builder().setRepairMaterial(Ingredient.of(Items.PAPER)),
                     p.durability(328)));
     public static final DeferredItem<Item> SLIED = ITEMS.registerItem("slied",
             p -> new ESShield(
@@ -182,7 +183,7 @@ public final class ESItems {
     public static final DeferredItem<Item> RIOT_SHIELD = ITEMS.registerItem("riot_shield",
             p -> new ESShield(
                     new ESShield.Builder()
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_IRON)),
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_IRON)),
                     p.durability(328)));
     public static final DeferredItem<Item> CAPITASHIELD = ITEMS.registerItem("capitashield",
             p -> new ESShield(
@@ -191,22 +192,22 @@ public final class ESItems {
     public static final DeferredItem<Item> IRON_SHIELD = ITEMS.registerItem("iron_shield",
             p -> new ESShield(
                     new ESShield.Builder()
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_IRON)),
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_IRON)),
                     p.durability(480)));
     public static final DeferredItem<Item> GOLD_SHIELD = ITEMS.registerItem("gold_shield",
             p -> new ESShield(
                     new ESShield.Builder()
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_GOLD)),
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_GOLD)),
                     p.durability(980)));
     public static final DeferredItem<Item> DIAMOND_SHIELD = ITEMS.registerItem("diamond_shield",
             p -> new ESShield(
                     new ESShield.Builder()
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.GEMS_DIAMOND)),
+                            .setRepairMaterial(Ingredient.of(Tags.Items.GEMS_DIAMOND)),
                     p.durability(1561)));
     public static final DeferredItem<Item> NETHERITE_SHIELD = ITEMS.registerItem("netherite_shield",
             p -> new ESShield(
                     new ESShield.Builder().setRepairMaterial(
-                            stack -> stack.is(Tags.Items.INGOTS_NETHERITE)),
+                            Ingredient.of(Tags.Items.INGOTS_NETHERITE)),
                     p.durability(1561).fireResistant()
                             .attributes(ItemAttributeModifiers.builder().add(
                                     Attributes.KNOCKBACK_RESISTANCE,
@@ -230,7 +231,7 @@ public final class ESItems {
                         double fz = random.nextBoolean() ? mz : 1 / mz;
                         projectile.setDeltaMovement(
                                 projectile.getDeltaMovement().multiply(fx, 1, fz));
-                    })).setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_IRON)),
+                    })).setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_IRON)),
                     p.durability(450)));
     public static final DeferredItem<Item> RETURN_TO_SENDER = ITEMS.registerItem("return_to_sender",
             p -> new ESShield(new ESShield.Builder()
@@ -246,7 +247,7 @@ public final class ESItems {
             p -> new ESShield(
                     new ESShield.Builder()
                             .addBlock(IBlock.damageFor(ConfigServer.SPIKES_SLAB_DAMAGE))
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_IRON))
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_IRON))
                             .addTooltipLine(ESShield.damageLine(ConfigServer.SPIKES_SLAB_DAMAGE)),
                     p.durability(732)));
     public static final DeferredItem<Item> JAWBITER = ITEMS.registerItem("jawbiter",
@@ -254,13 +255,13 @@ public final class ESItems {
                     new ESShield.Builder()
                             .addBlock(IBlock.damageFor(ConfigServer.JAWBITER_DAMAGE))
                             .addBlock(IBlock::dropCandy)
-                            .setRepairMaterial(stack -> stack.is(MSTags.Items.GRIST_CANDY))
+                            .setRepairMaterial(Ingredient.of(MSTags.Items.GRIST_CANDY))
                             .addTooltipLine(ESShield.damageLine(ConfigServer.JAWBITER_DAMAGE)),
                     p.durability(612)));
     public static final DeferredItem<Item> FLUX_SHIELD = ITEMS.registerItem("flux_shield",
             p -> new ESShield(
                     new ESShield.Builder()
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_GOLD))
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_GOLD))
                             .setDamageMethod(ESShield.consumeEnergy(ConfigServer.FLUX_SHIELD_DAMAGE_COST)),
                     p.durability(490)
                             .component(ESDataComponents.ENERGY_STORAGE, 100_000)));

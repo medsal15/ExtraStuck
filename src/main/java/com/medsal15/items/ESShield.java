@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
@@ -46,6 +45,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -57,7 +57,7 @@ public class ESShield extends ShieldItem {
     private final Collection<IBlock> onBlock;
     @Nullable
     private final DeferredItem<Item> swapWith;
-    private final Predicate<ItemStack> isRepairMaterial;
+    private final Ingredient repairMaterial;
     private final Collection<Supplier<Component>> addedTooltip;
     private final BiFunction<ItemStack, Integer, Integer> damager;
 
@@ -65,7 +65,7 @@ public class ESShield extends ShieldItem {
         super(properties);
         onBlock = new ArrayList<>();
         swapWith = null;
-        isRepairMaterial = s -> false;
+        repairMaterial = Ingredient.EMPTY;
         addedTooltip = new ArrayList<>();
         damager = (s, i) -> i;
     }
@@ -74,7 +74,7 @@ public class ESShield extends ShieldItem {
         super(properties);
         onBlock = builder.onBlock;
         swapWith = builder.swapWith;
-        isRepairMaterial = builder.isRepairMaterial;
+        repairMaterial = builder.repairMaterial;
         addedTooltip = builder.addedTooltip;
         damager = builder.damager;
     }
@@ -85,7 +85,11 @@ public class ESShield extends ShieldItem {
 
     @Override
     public boolean isValidRepairItem(@Nonnull ItemStack toRepair, @Nonnull ItemStack repair) {
-        return isRepairMaterial.test(repair);
+        return repairMaterial.test(repair);
+    }
+
+    public Ingredient getRepairMaterial() {
+        return repairMaterial;
     }
 
     public void onShieldBlock(LivingShieldBlockEvent event) {
@@ -141,7 +145,7 @@ public class ESShield extends ShieldItem {
         private final Collection<IBlock> onBlock = new ArrayList<>();
         @Nullable
         private DeferredItem<Item> swapWith;
-        private Predicate<ItemStack> isRepairMaterial = s -> false;
+        private Ingredient repairMaterial = Ingredient.EMPTY;
         private final Collection<Supplier<Component>> addedTooltip = new ArrayList<>();
         private BiFunction<ItemStack, Integer, Integer> damager = (s, i) -> i;
 
@@ -155,8 +159,8 @@ public class ESShield extends ShieldItem {
             return this;
         }
 
-        public Builder setRepairMaterial(Predicate<ItemStack> repair) {
-            this.isRepairMaterial = repair;
+        public Builder setRepairMaterial(Ingredient repair) {
+            this.repairMaterial = repair;
             return this;
         }
 
