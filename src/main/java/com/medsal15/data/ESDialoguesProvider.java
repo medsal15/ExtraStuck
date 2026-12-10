@@ -20,6 +20,7 @@ import com.mraof.minestuck.data.dialogue.SelectableDialogueProvider;
 import com.mraof.minestuck.entity.dialogue.DialogueAnimationData;
 import com.mraof.minestuck.entity.dialogue.RandomlySelectableDialogue;
 import com.mraof.minestuck.entity.dialogue.Trigger;
+import com.mraof.minestuck.entity.dialogue.DialogueMessage.Argument;
 import com.mraof.minestuck.item.loot.MSLootTables;
 
 import net.minecraft.core.HolderLookup;
@@ -105,6 +106,11 @@ public final class ESDialoguesProvider {
                             .node(new NodeBuilder(
                                     helper.defaultKeyMsg("I hope not. I heard stories about Wardens..."))
                                     .animation(DialogueAnimationData.ANXIOUS_EMOTION)));
+
+            provider.addRandomlySelectable("sculk_curse", defaultWeight(isInTerrainLand(ESLandTypes.DARK)),
+                    new NodeBuilder(helper.defaultKeyMsg(
+                            "Legends say that a huge party awoke %s. In response, they covered the land in sculk. \"To teach silence\" or something like that.",
+                            Argument.LAND_DENIZEN)).animation(DialogueAnimationData.ANGRY_EMOTION));
 
             return CompletableFuture.allOf();
         });
