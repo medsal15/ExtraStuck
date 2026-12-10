@@ -21,6 +21,7 @@ import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -42,7 +43,7 @@ public final class ISSESMissingItems {
     public static final DeferredItem<Item> CAST_GOLD_SHIELD = ITEMS.register("cast_gold_shield",
             () -> new ESShield(new ESShield.Builder().setOther(ISSESMissingItems.PROSPITIAN_WAND)
                     .addBlock(ESShield.IBlock::shootFireball).setRepairMaterial(
-                            stack -> stack.is(Tags.Items.INGOTS_GOLD)),
+                            Ingredient.of(Tags.Items.INGOTS_GOLD)),
                     new Item.Properties().durability(1200)));
 
     public static final DeferredItem<Item> AMETHYST_BACKSTABBER = ITEMS.register("amethyst_backstabber",

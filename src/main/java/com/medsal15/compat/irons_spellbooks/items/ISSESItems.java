@@ -39,6 +39,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
@@ -160,7 +161,7 @@ public final class ISSESItems {
     public static final DeferredItem<Item> CAST_GOLD_SHIELD = ITEMS.register("cast_gold_shield",
             () -> new ESShield(
                     new ESShield.Builder().setOther(ISSESItems.PROSPITIAN_WAND).addBlock(ISSESItems::shieldCastSpell)
-                            .setRepairMaterial(stack -> stack.is(Tags.Items.INGOTS_GOLD)),
+                            .setRepairMaterial(Ingredient.of(Tags.Items.INGOTS_GOLD)),
                     new Item.Properties().durability(1200).attributes(ItemAttributeModifiers.builder()
                             .add(AttributeRegistry.HOLY_SPELL_POWER,
                                     new AttributeModifier(ExtraStuck.modid("cast_gold_shield"), .2,
