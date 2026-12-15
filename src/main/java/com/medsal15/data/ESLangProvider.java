@@ -683,6 +683,9 @@ public final class ESLangProvider extends MinestuckLanguageProvider {
         addItemExtra(ESItems.PIAKS, "drop_message", "You dropped down your piaks");
         // Axes
         addItem(ESItems.DOORBUSTER, "Doorbuster");
+        // Pick Axes
+        addItem(ESItems.DIAMOND_PICK_AXE, "Diamond Pick Axe");
+        addItemTooltip(ESItems.DIAMOND_PICK_AXE, "The space makes all the difference");
         // Hoes
         addItem(ESItems.TILL_SILENCE, "Till Silence");
         // Curios

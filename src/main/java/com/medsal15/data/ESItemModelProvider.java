@@ -385,6 +385,8 @@ public final class ESItemModelProvider extends ItemModelProvider {
         handheldItem(ESItems.DOORBUSTER.get());
         // Hoes
         handheldItem(ESItems.TILL_SILENCE.get());
+        // Pick Axes
+        handheldItem(ESItems.DIAMOND_PICK_AXE.get());
         // Curios
         basicItem(ESItems.SILVER_WATCH.get());
         basicItem(ESItems.BROKEN_WATCH.get());
