@@ -14,18 +14,14 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.PlayerEnderChestContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.LogicalSide;
 
 /**
- * FIXME after modifying an ender chest manually, items only update on
- * insert/extract
- *
- * Listeners do not work, as they're only added on the server side, but needed
- * on the client side
+ * TODO: allow adding items to specific indexes
  */
 public class EnderModus extends Modus {
     /** Cards available */
@@ -70,8 +66,13 @@ public class EnderModus extends Modus {
         return nbt;
     }
 
-    private void setList(SimpleContainer container) {
-        list = NonNullList.copyOf(container.getItems());
+    public void setList(Container container) {
+        list.clear();
+        for (int i = 0; i < SIZE; i++) {
+            ItemStack item = container.getItem(i);
+            if (!item.isEmpty())
+                list.set(i, item);
+        }
         changed = true;
         markDirty();
     }

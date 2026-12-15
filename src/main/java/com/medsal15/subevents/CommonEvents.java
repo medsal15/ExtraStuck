@@ -35,6 +35,7 @@ import com.medsal15.items.components.MoonCakeSliceColor;
 import com.medsal15.items.components.PanCakeSliceColor;
 import com.medsal15.items.melee.StorageWeapon;
 import com.medsal15.mobeffects.ESMobEffects;
+import com.medsal15.modus.EnderModus;
 import com.medsal15.network.ESPackets.CraftingModusRecipeMenuNext;
 import com.medsal15.network.ESPackets.CraftingModusRecipeMenuOpen;
 import com.medsal15.network.ESPackets.CraftingModusRecipeMenuQuit;
@@ -53,6 +54,8 @@ import com.medsal15.network.ESPackets.VendingMachineSetCost;
 import com.medsal15.utils.ESTags;
 import com.mraof.minestuck.api.uranium.UraniumCapabilities;
 import com.mraof.minestuck.block.MSBlocks;
+import com.mraof.minestuck.inventory.captchalogue.CaptchaDeckHandler;
+import com.mraof.minestuck.inventory.captchalogue.Modus;
 import com.mraof.minestuck.item.BoondollarsItem;
 import com.mraof.minestuck.item.MSItemTypes;
 import com.mraof.minestuck.item.MSItems;
@@ -108,6 +111,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -831,6 +835,20 @@ public final class CommonEvents {
         if (fire > 0) {
             LivingEntity target = event.getEntity();
             target.igniteForSeconds(fire * 10);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogin(final PlayerLoggedInEvent event) {
+        Player player = event.getEntity();
+        if (player instanceof ServerPlayer serverPlayer) {
+            player.getEnderChestInventory().addListener(container -> {
+                Modus modus = CaptchaDeckHandler.getModus(serverPlayer);
+                if (modus instanceof EnderModus enderModus) {
+                    enderModus.setList(container);
+                    enderModus.checkAndResend(serverPlayer);
+                }
+            });
         }
     }
 }
