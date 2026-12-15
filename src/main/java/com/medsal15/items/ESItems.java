@@ -979,7 +979,10 @@ public final class ESItems {
             new MSItemProperties().durability(500)));
     // #endregion Axes
     // #region Pick Axes
-    // TODO diamond pick axe (pickaxe & axe)
+    public static final DeferredItem<Item> DIAMOND_PICK_AXE = ITEMS.register("diamond_pick_axe",
+            () -> new WeaponItem(
+                    new WeaponItem.Builder(Tiers.DIAMOND, 5, -3f).set(MSItemTypes.AXE_TOOL, MSItemTypes.PICKAXE_TOOL),
+                    new Item.Properties()));
     // TODO netherite pick axe (pickaxe & axe)
     // TODO emerald pick axe (pickaxe & axe)
     // #endregion Pick Axes
@@ -1767,6 +1770,7 @@ public final class ESItems {
 
         list.add(SHINEBREAKER);
         list.add(PIAKS);
+        list.add(DIAMOND_PICK_AXE);
 
         return list;
     }
@@ -1775,6 +1779,7 @@ public final class ESItems {
         ArrayList<DeferredItem<Item>> list = new ArrayList<>();
 
         list.add(DOORBUSTER);
+        list.add(DIAMOND_PICK_AXE);
 
         return list;
     }

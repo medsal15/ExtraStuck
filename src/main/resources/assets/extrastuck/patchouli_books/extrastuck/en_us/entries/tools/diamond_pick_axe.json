@@ -1,0 +1,20 @@
+{
+    "name": "Diamond Pick Axe",
+    "icon": "extrastuck:diamond_pick_axe",
+    "category": "extrastuck:tools",
+    "sortnum": 1,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": {
+                "item": "extrastuck:diamond_pick_axe"
+            },
+            "text": "By combining a Diamond Pickaxe and a Diamond Axe, you get... both."
+        },
+        {
+            "type": "extrastuck:combination",
+            "text": "Combine a Diamond Pickaxe and Diamond Axe in a Totem Lathe.",
+            "recipe": "extrastuck:combinations/diamond_pick_axe"
+        }
+    ]
+}

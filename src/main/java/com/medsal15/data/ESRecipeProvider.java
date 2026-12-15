@@ -1713,6 +1713,13 @@ public final class ESRecipeProvider extends RecipeProvider {
         GristCostRecipeBuilder.of(ESItems.PIAKS)
                 .grist(GristTypes.ARTIFACT, -3)
                 .build(output);
+
+        CombinationRecipeBuilder.of(ESItems.DIAMOND_PICK_AXE)
+                .input(Items.DIAMOND_PICKAXE).and().input(Items.DIAMOND_AXE)
+                .build(output);
+        GristCostRecipeBuilder.of(ESItems.DIAMOND_PICK_AXE)
+                .grist(GristTypes.DIAMOND, 125).grist(GristTypes.BUILD, 15)
+                .build(output);
     }
 
     private void foodRecipes(@Nonnull RecipeOutput output) {
