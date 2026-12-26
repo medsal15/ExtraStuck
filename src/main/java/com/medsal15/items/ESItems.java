@@ -106,6 +106,7 @@ import com.medsal15.items.weaponeffects.ESInventoryTickEffects;
 import com.medsal15.items.weaponeffects.ESRightClickBlockEffects;
 import com.medsal15.items.weaponeffects.ESRightClickEffects;
 import com.medsal15.mobeffects.ESMobEffects;
+import com.medsal15.utils.ArmorAttributesBuilder;
 import com.mraof.minestuck.item.MSItemProperties;
 import com.mraof.minestuck.item.MSItemTypes;
 import com.mraof.minestuck.item.armor.MSArmorItem;
@@ -830,60 +831,29 @@ public final class ESItems {
     public static final DeferredItem<Item> HEAVY_BOOTS = ITEMS.register("heavy_boots",
             () -> new MSArmorItem(ArmorMaterials.IRON, ArmorItem.Type.BOOTS, new Item.Properties()
                     .durability(ArmorItem.Type.BOOTS.getDurability(17))
-                    .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.GRAVITY,
-                                    new AttributeModifier(ExtraStuck.modid(
-                                            "heavy_boots_gravity"), 1F,
-                                            Operation.ADD_MULTIPLIED_BASE),
-                                    EquipmentSlotGroup.FEET)
-                            .add(Attributes.ARMOR,
-                                    new AttributeModifier(ExtraStuck
-                                            .modid("heavy_boots_armor"), 3F,
-                                            Operation.ADD_VALUE),
-                                    EquipmentSlotGroup.FEET)
+                    .attributes(new ArmorAttributesBuilder(ArmorMaterials.IRON, EquipmentSlotGroup.FEET, "heavy_boots")
+                            .addValue(Attributes.ARMOR, 3)
+                            .addMultipliedBase(Attributes.GRAVITY, 1)
                             .build())));
     public static final DeferredItem<Item> SUPER_HEAVY_BOOTS = ITEMS.register("super_heavy_boots",
             () -> new MSArmorItem(ArmorMaterials.IRON, ArmorItem.Type.BOOTS, new Item.Properties()
                     .durability(ArmorItem.Type.BOOTS.getDurability(23))
-                    .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.GRAVITY,
-                                    new AttributeModifier(ExtraStuck.modid(
-                                            "super_heavy_boots_gravity_1"), .8F,
-                                            Operation.ADD_VALUE),
-                                    EquipmentSlotGroup.FEET)
-                            .add(Attributes.GRAVITY,
-                                    new AttributeModifier(ExtraStuck.modid(
-                                            "super_heavy_boots_gravity_2"), 1F,
-                                            Operation.ADD_MULTIPLIED_BASE),
-                                    EquipmentSlotGroup.FEET)
-                            .add(Attributes.ARMOR,
-                                    new AttributeModifier(ExtraStuck
-                                            .modid("super_heavy_boots_armor"), 6F,
-                                            Operation.ADD_VALUE),
-                                    EquipmentSlotGroup.FEET)
-                            .add(Attributes.ARMOR_TOUGHNESS,
-                                    new AttributeModifier(ExtraStuck
-                                            .modid("super_heavy_boots_toughness"), 3F,
-                                            Operation.ADD_VALUE),
-                                    EquipmentSlotGroup.FEET)
+                    .attributes(new ArmorAttributesBuilder(ArmorMaterials.IRON, EquipmentSlotGroup.FEET,
+                            "super_heavy_boots")
+                            .addValue(Attributes.ARMOR, 6)
+                            .addValue(Attributes.ARMOR_TOUGHNESS, 3)
+                            .addValue(Attributes.KNOCKBACK_RESISTANCE, .5F)
+                            .addValue(Attributes.GRAVITY, .8F)
+                            .addMultipliedBase(Attributes.GRAVITY, 1)
                             .build())));
     public static final DeferredItem<Item> PROPELLER_HAT = ITEMS.register("propeller_hat",
-            () -> new PropellerHatItem(ESArmorMaterials.PROPELLER_HAT, ArmorItem.Type.HELMET,
-                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(17))
-                            .attributes(ItemAttributeModifiers.builder()
-                                    .add(Attributes.GRAVITY,
-                                            new AttributeModifier(ExtraStuck
-                                                    .modid("propeller_hat_gravity"),
-                                                    -.5F,
-                                                    Operation.ADD_MULTIPLIED_TOTAL),
-                                            EquipmentSlotGroup.HEAD)
-                                    .add(Attributes.ARMOR,
-                                            new AttributeModifier(ExtraStuck
-                                                    .modid("propeller_hat_armor"),
-                                                    1F,
-                                                    Operation.ADD_VALUE),
-                                            EquipmentSlotGroup.HEAD)
-                                    .build())));
+            () -> new PropellerHatItem(ESArmorMaterials.PROPELLER_HAT, ArmorItem.Type.HELMET, new Item.Properties()
+                    .durability(ArmorItem.Type.HELMET.getDurability(17))
+                    .attributes(new ArmorAttributesBuilder(ArmorMaterials.IRON, EquipmentSlotGroup.FEET,
+                            "propeller_hat")
+                            .addValue(Attributes.ARMOR, 1)
+                            .addMultipliedTotal(Attributes.GRAVITY, -.5f)
+                            .build())));
     public static final DeferredItem<Item> SALESMAN_GOGGLES = ITEMS.register("salesman_goggles",
             () -> new SalesmanGogglesItem(ESArmorMaterials.SALESMAN_GLASSES, ArmorItem.Type.HELMET,
                     new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(13))));
