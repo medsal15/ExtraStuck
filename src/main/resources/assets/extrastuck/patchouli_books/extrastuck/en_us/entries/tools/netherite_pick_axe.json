@@ -1,0 +1,25 @@
+{
+    "name": "Netherite Pick Axe",
+    "icon": "extrastuck:netherite_pick_axe",
+    "category": "extrastuck:tools",
+    "sortnum": 1,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": {
+                "item": "extrastuck:netherite_pick_axe"
+            },
+            "text": "This upgrade to the Diamond Pick Axe works just like you expect."
+        },
+        {
+            "type": "patchouli:smithing",
+            "recipe": "extrastuck:smithing/netherite_pick_axe",
+            "text": "Upgrade your Diamond Pick Axe like any other diamond tool in a smithing table."
+        },
+        {
+            "type": "extrastuck:combination",
+            "text": "Combine a Netherite Pickaxe and Netherite Axe in a Totem Lathe.",
+            "recipe": "extrastuck:combinations/netherite_pick_axe"
+        }
+    ]
+}

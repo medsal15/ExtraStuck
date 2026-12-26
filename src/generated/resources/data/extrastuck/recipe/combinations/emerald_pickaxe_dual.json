@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minestuck:emerald_pickaxe"
+  },
+  "input2": {
+    "item": "minestuck:emerald_axe"
+  },
+  "mode": "and",
+  "output": "extrastuck:emerald_pick_axe"
+}

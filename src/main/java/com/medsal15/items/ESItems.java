@@ -953,8 +953,15 @@ public final class ESItems {
             () -> new WeaponItem(
                     new WeaponItem.Builder(Tiers.DIAMOND, 5, -3f).set(MSItemTypes.AXE_TOOL, MSItemTypes.PICKAXE_TOOL),
                     new Item.Properties()));
-    // TODO netherite pick axe (pickaxe & axe)
-    // TODO emerald pick axe (pickaxe & axe)
+    public static final DeferredItem<Item> NETHERITE_PICK_AXE = ITEMS.register("netherite_pick_axe",
+            () -> new WeaponItem(
+                    new WeaponItem.Builder(Tiers.NETHERITE, 6, -3f).set(MSItemTypes.AXE_TOOL, MSItemTypes.PICKAXE_TOOL),
+                    new Item.Properties().fireResistant()));
+    public static final DeferredItem<Item> EMERALD_PICK_AXE = ITEMS.register("emerald_pick_axe",
+            () -> new WeaponItem(
+                    new WeaponItem.Builder(MSItemTypes.EMERALD_TIER, 5, -3f).set(MSItemTypes.AXE_TOOL,
+                            MSItemTypes.PICKAXE_TOOL),
+                    new Item.Properties()));
     // #endregion Pick Axes
 
     // #region Cards
@@ -1741,6 +1748,8 @@ public final class ESItems {
         list.add(SHINEBREAKER);
         list.add(PIAKS);
         list.add(DIAMOND_PICK_AXE);
+        list.add(NETHERITE_PICK_AXE);
+        list.add(EMERALD_PICK_AXE);
 
         return list;
     }
@@ -1750,6 +1759,8 @@ public final class ESItems {
 
         list.add(DOORBUSTER);
         list.add(DIAMOND_PICK_AXE);
+        list.add(NETHERITE_PICK_AXE);
+        list.add(EMERALD_PICK_AXE);
 
         return list;
     }

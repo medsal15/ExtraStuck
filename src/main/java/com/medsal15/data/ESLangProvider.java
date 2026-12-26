@@ -686,6 +686,8 @@ public final class ESLangProvider extends MinestuckLanguageProvider {
         // Pick Axes
         addItem(ESItems.DIAMOND_PICK_AXE, "Diamond Pick Axe");
         addItemTooltip(ESItems.DIAMOND_PICK_AXE, "The space makes all the difference");
+        addItem(ESItems.NETHERITE_PICK_AXE, "Netherite Pick Axe");
+        addItem(ESItems.EMERALD_PICK_AXE, "Emerald Pick Axe");
         // Hoes
         addItem(ESItems.TILL_SILENCE, "Till Silence");
         // Curios

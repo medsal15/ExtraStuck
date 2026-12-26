@@ -1,0 +1,12 @@
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:diamond": 144,
+    "minestuck:iodine": 64,
+    "minestuck:ruby": 140,
+    "minestuck:shale": 66
+  },
+  "ingredient": {
+    "item": "extrastuck:emerald_pick_axe"
+  }
+}

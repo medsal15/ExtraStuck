@@ -1720,6 +1720,27 @@ public final class ESRecipeProvider extends RecipeProvider {
         GristCostRecipeBuilder.of(ESItems.DIAMOND_PICK_AXE)
                 .grist(GristTypes.DIAMOND, 125).grist(GristTypes.BUILD, 15)
                 .build(output);
+
+        CombinationRecipeBuilder.of(ESItems.NETHERITE_PICK_AXE)
+                .input(Items.NETHERITE_PICKAXE).and().input(Items.NETHERITE_AXE)
+                .build(output);
+        SmithingTransformRecipeBuilder
+                .smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ESItems.DIAMOND_PICK_AXE), Ingredient.of(Items.NETHERITE_INGOT),
+                        RecipeCategory.TOOLS, ESItems.NETHERITE_PICK_AXE.get())
+                .unlocks("diamond_pick_axe", has(ESItems.DIAMOND_PICK_AXE))
+                .save(output, modid("smithing/netherite_pick_axe"));
+
+        CombinationRecipeBuilder.of(ESItems.EMERALD_PICK_AXE)
+                .input(MSItems.EMERALD_PICKAXE).and().input(MSItems.EMERALD_AXE)
+                .build(output, modid("emerald_pickaxe_dual"));
+        CombinationRecipeBuilder.of(ESItems.EMERALD_PICK_AXE)
+                .input(ESItems.DIAMOND_PICK_AXE).or().input(Items.EMERALD)
+                .build(output, modid("emerald_pickaxe_diamond"));
+        GristCostRecipeBuilder.of(ESItems.EMERALD_PICK_AXE)
+                .grist(GristTypes.DIAMOND, 144).grist(GristTypes.RUBY, 140)
+                .grist(GristTypes.SHALE, 66).grist(GristTypes.IODINE, 64)
+                .build(output);
     }
 
     private void foodRecipes(@Nonnull RecipeOutput output) {
