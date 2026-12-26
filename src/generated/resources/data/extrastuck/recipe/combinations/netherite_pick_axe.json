@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:netherite_pickaxe"
+  },
+  "input2": {
+    "item": "minecraft:netherite_axe"
+  },
+  "mode": "and",
+  "output": "extrastuck:netherite_pick_axe"
+}

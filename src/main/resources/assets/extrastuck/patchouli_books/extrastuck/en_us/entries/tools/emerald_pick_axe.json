@@ -1,0 +1,26 @@
+{
+    "name": "Emerald Pick Axe",
+    "icon": "extrastuck:emerald_pick_axe",
+    "category": "extrastuck:tools",
+    "sortnum": 1,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": {
+                "item": "extrastuck:emerald_pick_axe"
+            },
+            "text": "Works like the Diamond Pick Axe, but is made of emerald."
+        },
+        {
+            "type": "extrastuck:combination",
+            "text": "Combine an Emerald Pickaxe and Emerald Axe in a Totem Lathe.",
+            "recipe": "extrastuck:combinations/emerald_pickaxe_dual"
+        },
+        {
+            "type": "extrastuck:combination",
+            "text": "You can also combine a Diamond Pick Axe and an Emerald in a Punch Designix.",
+            "recipe": "extrastuck:combinations/emerald_pickaxe_diamond",
+            "link_recipe": false
+        }
+    ]
+}

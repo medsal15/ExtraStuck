@@ -19,7 +19,8 @@
         {
             "type": "extrastuck:combination",
             "text": "Alternatively, combine an End Rod and Flint in a Totem Lathe.",
-            "recipe": "extrastuck:combinations/end_arrow_2"
+            "recipe": "extrastuck:combinations/end_arrow_2",
+            "link_recipe": false
         }
     ]
 }
