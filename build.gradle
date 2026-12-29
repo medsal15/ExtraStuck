@@ -19,11 +19,10 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    // GeckoLib
     maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    maven {
-        // maven that contains infiniverse
-        url "https://commoble.net/maven/"
-    }
+    // Infiniverse
+    maven { url "https://maven.commoble.net/releases/" }
     maven { url 'https://maven.blamejared.com' }
     maven {
         url "https://cursemaven.com"
@@ -171,7 +170,7 @@ dependencies {
     implementation "software.bernie.geckolib:geckolib-${mc_gecko_version}"
     implementation "net.commoble.infiniverse:${infiniverse_branch}:${infiniverse_version}"
 
-    implementation "curse.maven:minestuck-224635:8183503"
+    implementation "curse.maven:minestuck-224635:10694978"
 
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")

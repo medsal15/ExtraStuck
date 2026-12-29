@@ -295,14 +295,18 @@ public class PrinterBlockEntity extends MachineProcessBlockEntity
         ItemStack dowel = itemHandler.getStackInSlot(SLOT_IN);
         ItemStack print = EncodedItemComponent.getEncodedOrBlank(dowel);
         GristSet cost = GristCostRecipe.findCostForItem(print, wildcard, false, l);
+        ItemStack output = itemHandler.getStackInSlot(SLOT_OUT);
         Objects.requireNonNull(cost);
 
-        if (GristCache.get(l, owner).tryTake(cost, GristHelper.EnumSource.CLIENT)) {
-            AlchemyEvent event = new AlchemyEvent(owner, this, dowel, print, cost);
-            NeoForge.EVENT_BUS.post(event);
-            print = event.getItemResult();
+        AlchemyEvent.Pre event = new AlchemyEvent.Pre(owner, this, dowel, print, cost);
+        NeoForge.EVENT_BUS.post(event);
+        print = event.getItemResult();
+        cost = event.getCost();
 
-            ItemStack output = itemHandler.getStackInSlot(SLOT_OUT);
+        if (!event.isCanceled() && ItemStack.isSameItemSameComponents(print, output)
+                && GristCache.get(l, owner).tryTake(cost, GristHelper.EnumSource.CLIENT)) {
+            NeoForge.EVENT_BUS.post(new AlchemyEvent.Post(owner, this, dowel, print, cost));
+
             if (!output.isEmpty()) {
                 print.grow(output.getCount());
             }
