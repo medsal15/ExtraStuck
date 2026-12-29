@@ -2,6 +2,12 @@
     {
         "__comment": "Default basic create interpreter",
         "__comment_2": "Does not support recipe that have fluids as inputs/outputs",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -13,6 +19,12 @@
     },
     {
         "__comment": "Also supports an (optional) extra process_cost, added to recipes",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create",
@@ -28,6 +40,12 @@
     {
         "__comment": "Specific to item_application and deploying, as the held item can be kept even afterwards",
         "__comment_2": "See waxing recipes for examples",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_item_application",
             "option": "interpreters.create"
@@ -40,6 +58,12 @@
     {
         "__comment": "Generic special recipe, in case you're sure the recipe only has 1 output",
         "__comment_2": "Not specific to create either ;)",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:special_recipe",
             "option": "interpreters.create"
@@ -52,6 +76,12 @@
     {
         "__comment": "Specific to sequenced_assembly, as it combines multiple recipe types",
         "__comment_2": "Hopefully, nothing was missed",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_sequenced_assembly",
             "option": "interpreters.create"
@@ -64,6 +94,12 @@
     {
         "__comment": "Specific to cooking pot recipes, as the default interpreter does not include the food's container",
         "__comment_2": "Optionally supports an extra cooking_cost grist map",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "farmersdelight"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:farmersdelight_cooking",
             "option": "interpreters.farmersdelight"
@@ -76,6 +112,12 @@
     {
         "__comment": "Specific to cooking pot recipes, as the default interpreter does not include the food's container",
         "__comment_2": "Use the [#extrastuck:interpreters_ignore_byproduct/cutting] tag to add items that are common byproducts",
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "farmersdelight"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:farmersdelight_cutting",
             "option": "interpreters.farmersdelight"
@@ -86,6 +128,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -96,6 +144,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -106,6 +160,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -116,6 +176,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -126,6 +192,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -136,6 +208,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_basic",
             "option": "interpreters.create"
@@ -146,6 +224,12 @@
         }
     },
     {
+        "neoforge:conditions": [
+            {
+                "type": "neoforge:mod_loaded",
+                "modid": "create"
+            }
+        ],
         "interpreter": {
             "type": "extrastuck:create_item_application",
             "option": "interpreters.create"
