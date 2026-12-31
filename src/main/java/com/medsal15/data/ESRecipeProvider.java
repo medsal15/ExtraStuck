@@ -2597,6 +2597,13 @@ public final class ESRecipeProvider extends RecipeProvider {
         CombinationRecipeBuilder.of(ItemRegistry.SIGNET_OF_THE_BETRAYER.get())
                 .input(ItemRegistry.AFFINITY_RING.get()).and().input(Items.ECHO_SHARD)
                 .build(lootCombinations, modid("betrayer_signet").withPrefix(pathPrefix));
+
+        GristCostRecipeBuilder.of(ItemRegistry.WICKED_BONE_RING.get())
+                .grist(GristTypes.CHALK, 1500).grist(GristTypes.CAULK, 350).grist(GristTypes.QUARTZ, 750)
+                .build(gristCosts, modid("wicked_bone_ring").withPrefix(pathPrefix));
+        CombinationRecipeBuilder.of(ItemRegistry.WICKED_BONE_RING.get())
+                .input(ItemRegistry.EXPULSION_RING.get()).and().input(ItemRegistry.DEAD_KING_PHYLACTERY_SHARD.get())
+                .build(lootCombinations, modid("wicked_bone_ring").withPrefix(pathPrefix));
         // #endregion Curios
 
         // #region Weapons
@@ -2814,7 +2821,64 @@ public final class ESRecipeProvider extends RecipeProvider {
         CombinationRecipeBuilder.of(ItemRegistry.PORTAL_FRAME_ITEM.get())
                 .input(MSItems.TRANSPORTALIZER).and().input(ItemRegistry.MITHRIL_INGOT.get())
                 .build(combinations, modid("portal_frame").withPrefix(pathPrefix));
+
+        GristCostRecipeBuilder.of(ItemRegistry.ICE_SPIDER_EGG_BLOCK_ITEM.get())
+                .grist(GristTypes.CHALK, 500).grist(GristTypes.COBALT, 400).grist(GristTypes.CAULK, 600)
+                .build(gristCosts, modid("ice_spider_egg").withPrefix(pathPrefix));
         // #endregion Blocks
+
+        // #region Music
+        CombinationRecipeBuilder.of(ItemRegistry.MUSIC_DISC_DEAD_KING_LULLABY.get())
+                .input(Items.MUSIC_DISC_13).and().input(ItemRegistry.TARNISHED_CROWN.get())
+                .build(combinations, modid("music_disc_dead_king_lullaby").withPrefix(pathPrefix));
+        GristCostRecipeBuilder.of(ItemRegistry.MUSIC_DISC_DEAD_KING_LULLABY.get())
+                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
+                .grist(GristTypes.IODINE, 5).grist(GristTypes.RUST, 5)
+                .build(gristCosts, modid("music_disc_dead_king_lullaby").withPrefix(pathPrefix));
+
+        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_DEAD_KING_LULLABY)
+                .input(ItemRegistry.MUSIC_DISC_DEAD_KING_LULLABY.get()).or()
+                .input(MSItems.CASSETTE_PLAYER)
+                .build(output.withConditions(ISS_LOADED));
+        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_DEAD_KING_LULLABY)
+                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
+                .grist(GristTypes.IODINE, 5).grist(GristTypes.RUST, 5)
+                .build(output.withConditions(ISS_LOADED));
+
+        CombinationRecipeBuilder.of(ItemRegistry.FLAME_STILL_BURNS_FRAGMENT.get())
+                .input(Items.DISC_FRAGMENT_5).and().input(ItemRegistry.PYRIUM_INGOT.get())
+                .build(combinations, modid("disc_fragment_flame_still_burns").withPrefix(pathPrefix));
+        GristCostRecipeBuilder.of(ItemRegistry.FLAME_STILL_BURNS_FRAGMENT.get())
+                .grist(GristTypes.BUILD, 25).grist(GristTypes.RUBY, 4)
+                .grist(GristTypes.GOLD, 8).grist(GristTypes.TAR, 15)
+                .build(gristCosts, modid("disc_fragment_flame_still_burns").withPrefix(pathPrefix));
+
+        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_FLAME_STILL_BURNS)
+                .input(ItemRegistry.MUSIC_DISC_FLAME_STILL_BURNS.get()).or()
+                .input(MSItems.CASSETTE_PLAYER)
+                .build(output.withConditions(ISS_LOADED));
+        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_FLAME_STILL_BURNS)
+                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
+                .grist(GristTypes.GOLD, 5).grist(GristTypes.GARNET, 5)
+                .build(output.withConditions(ISS_LOADED));
+
+        CombinationRecipeBuilder.of(ItemRegistry.MUSIC_DISC_WHISPERS_OF_ICE.get())
+                .input(Items.MUSIC_DISC_13).and().input(ItemRegistry.ICE_VENOM_VIAL.get())
+                .build(combinations, modid("music_disc_whispers_of_ice").withPrefix(pathPrefix));
+        GristCostRecipeBuilder.of(ItemRegistry.MUSIC_DISC_WHISPERS_OF_ICE.get())
+                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
+                .grist(GristTypes.CHALK, 5).grist(GristTypes.DIAMOND, 5)
+                .build(gristCosts, modid("music_disc_whispers_of_ice").withPrefix(pathPrefix));
+
+        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_WHISPERS_OF_ICE)
+                .input(ItemRegistry.MUSIC_DISC_WHISPERS_OF_ICE.get()).or()
+                .input(MSItems.CASSETTE_PLAYER)
+                .build(output.withConditions(ISS_LOADED));
+        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_WHISPERS_OF_ICE)
+                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
+                .grist(GristTypes.CHALK, 5).grist(GristTypes.DIAMOND, 5)
+                .build(output.withConditions(ISS_LOADED));
+        // #endregion Music
 
         // Misc
         GristCostRecipeBuilder.of(ItemRegistry.TARNISHED_CROWN.get())
@@ -2832,44 +2896,6 @@ public final class ESRecipeProvider extends RecipeProvider {
                 .input(ItemRegistry.GRAYBEARD_STAFF.get()).and()
                 .input(ItemRegistry.PORTAL_FRAME_ITEM.get())
                 .build(combinations, modid("hither_thither_wand").withPrefix(pathPrefix));
-
-        GristCostRecipeBuilder.of(ItemRegistry.MUSIC_DISC_DEAD_KING_LULLABY.get())
-                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
-                .grist(GristTypes.IODINE, 5).grist(GristTypes.RUST, 5)
-                .build(gristCosts, modid("music_disc_dead_king_lullaby").withPrefix(pathPrefix));
-        GristCostRecipeBuilder.of(ItemRegistry.FLAME_STILL_BURNS_FRAGMENT.get())
-                .grist(GristTypes.BUILD, 25).grist(GristTypes.RUBY, 4)
-                .grist(GristTypes.GOLD, 8).grist(GristTypes.TAR, 15)
-                .build(gristCosts, modid("disc_fragment_flame_still_burns").withPrefix(pathPrefix));
-        GristCostRecipeBuilder.of(ItemRegistry.MUSIC_DISC_WHISPERS_OF_ICE.get())
-                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
-                .grist(GristTypes.CHALK, 5).grist(GristTypes.DIAMOND, 5)
-                .build(gristCosts, modid("music_disc_whispers_of_ice").withPrefix(pathPrefix));
-
-        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_DEAD_KING_LULLABY)
-                .input(ItemRegistry.MUSIC_DISC_DEAD_KING_LULLABY.get()).or()
-                .input(MSItems.CASSETTE_PLAYER)
-                .build(output.withConditions(ISS_LOADED));
-        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_DEAD_KING_LULLABY)
-                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
-                .grist(GristTypes.IODINE, 5).grist(GristTypes.RUST, 5)
-                .build(output.withConditions(ISS_LOADED));
-        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_FLAME_STILL_BURNS)
-                .input(ItemRegistry.MUSIC_DISC_FLAME_STILL_BURNS.get()).or()
-                .input(MSItems.CASSETTE_PLAYER)
-                .build(output.withConditions(ISS_LOADED));
-        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_FLAME_STILL_BURNS)
-                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
-                .grist(GristTypes.GOLD, 5).grist(GristTypes.GARNET, 5)
-                .build(output.withConditions(ISS_LOADED));
-        CombinationRecipeBuilder.of(ISSESItems.CASSETTE_WHISPERS_OF_ICE)
-                .input(ItemRegistry.MUSIC_DISC_WHISPERS_OF_ICE.get()).or()
-                .input(MSItems.CASSETTE_PLAYER)
-                .build(output.withConditions(ISS_LOADED));
-        GristCostRecipeBuilder.of(ISSESItems.CASSETTE_WHISPERS_OF_ICE)
-                .grist(GristTypes.BUILD, 15).grist(GristTypes.CAULK, 8)
-                .grist(GristTypes.CHALK, 5).grist(GristTypes.DIAMOND, 5)
-                .build(output.withConditions(ISS_LOADED));
     }
 
     private ICondition not(ICondition condition) {

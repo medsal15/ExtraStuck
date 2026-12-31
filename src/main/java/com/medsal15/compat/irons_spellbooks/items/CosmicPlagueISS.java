@@ -3,9 +3,9 @@ package com.medsal15.compat.irons_spellbooks.items;
 import com.medsal15.ExtraStuck;
 import com.medsal15.items.ESArmorMaterials;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
-import io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -13,7 +13,7 @@ import net.minecraft.world.item.ArmorItem;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
-public class CosmicPlagueISS extends ImbuableChestplateArmorItem implements IDisableJacket {
+public class CosmicPlagueISS extends ExtendedArmorItem implements IDisableJacket {
     public CosmicPlagueISS(ArmorItem.Type type, Properties properties) {
         super(ESArmorMaterials.COSMIC_PLAGUE, type, properties,
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 175, Operation.ADD_VALUE),

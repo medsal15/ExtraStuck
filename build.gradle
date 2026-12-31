@@ -44,6 +44,8 @@ repositories {
         name = "Iron's Maven - Snapshots"
         url = "https://code.redspace.io/snapshots"
     }
+    // Player Animator
+    maven { url = "https://maven.kosmx.dev/" }
     // Curios
     maven {
         name = "Illusive Soulworks maven"
@@ -194,7 +196,9 @@ dependencies {
 
     // Iron's Spellbooks
     implementation "io.redspace:irons_spellbooks:${irons_spells_version}"
-    implementation "curse.maven:playeranimator-658587:6024462"
+    implementation "io.redspace:irons_lib:${irons_lib_version}"
+    implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
+    implementation "io.redspace:skillcasting:${skillcasting_version}"
 
     // Curios
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"

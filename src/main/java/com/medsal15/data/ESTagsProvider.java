@@ -378,7 +378,10 @@ public final class ESTagsProvider {
                     .addTag(ESTags.Items.VISION)
                     .addOptional(ItemRegistry.DIVINE_SOULSHARD.getId()).addOptional(ItemRegistry.PYRIUM_INGOT.getId())
                     .addOptional(ItemRegistry.LOST_KNOWLEDGE_FRAGMENT.getId())
-                    .addOptional(ItemRegistry.ELDRITCH_PAGE.getId());
+                    .addOptional(ItemRegistry.ELDRITCH_PAGE.getId())
+                    .addOptional(ItemRegistry.DEAD_KING_PHYLACTERY_SHARD.getId())
+                    .addOptional(ItemRegistry.DEAD_KING_PHYLACTERY.getId())
+                    .addOptional(ItemRegistry.ICE_SPIDER_EGG_BLOCK_ITEM.getId());
             tag(MSTags.Items.LEGENDARY).add(ESItems.INFINI_DIE.get(), ISSESItems.BRANCH_OF_YGGDRASIL.get(),
                     ISSESItems.STAFF_OF_YGGDRASIL.get(), ESItems.END_OF_CIVILIZATION.get(), ESItems.MAKE_IT_RAIN.get(),
                     ESItems.ETERNAL_SHIELD.get(), ESItems.WHITE_SHARD.get());

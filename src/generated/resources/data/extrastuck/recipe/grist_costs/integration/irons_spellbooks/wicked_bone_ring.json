@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "extrastuck:config",
+      "option": "integration.irons_spellbooks.grist_costs"
+    }
+  ],
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:caulk": 350,
+    "minestuck:chalk": 1500,
+    "minestuck:quartz": 750
+  },
+  "ingredient": {
+    "item": "irons_spellbooks:wicked_bone_ring"
+  }
+}
