@@ -548,6 +548,7 @@ public final class ESItems {
                             .add(OnHitEffect.setOnFire(10)),
                     new MSItemProperties().durability(1000),
                     ISSAttributes::vaultMelter));
+    // TODO inksploder && ISS bone key
     // #endregion Keys
     // #region Wands
     public static final DeferredItem<Item> BAGUETTE_MAGIQUE = ITEMS.register("baguette_magique",
