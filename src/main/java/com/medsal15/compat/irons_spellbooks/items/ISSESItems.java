@@ -15,18 +15,20 @@ import com.mraof.minestuck.item.weapon.ItemRightClickEffect;
 import com.mraof.minestuck.item.weapon.OnHitEffect;
 import com.mraof.minestuck.item.weapon.WeaponItem;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffTier;
-import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.cast.SkillcastingData;
+import io.redspace.skillcasting.cast.SkillcastingManager;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.skillcasting.registry.SkillcastingDataComponents;
+import io.redspace.skillcasting.selection.SkillSelection;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -35,12 +37,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -70,17 +70,17 @@ public final class ISSESItems {
             () -> new StaffItem(new Item.Properties().stacksTo(1)
                     .attributes(ExtendedSwordItem.createAttributes(new StaffTier(8, -2.5F,
                             new AttributeContainer(AttributeRegistry.MANA_REGEN, .25, Operation.ADD_MULTIPLIED_BASE),
-                            new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, .15,
+                            new AttributeContainer(SkillcastingAttributes.CAST_TIME_REDUCTION, .15,
                                     Operation.ADD_MULTIPLIED_BASE),
-                            new AttributeContainer(AttributeRegistry.CASTING_MOVESPEED, .15,
+                            new AttributeContainer(SkillcastingAttributes.CASTING_MOVESPEED, .15,
                                     Operation.ADD_MULTIPLIED_BASE))))));
     public static final DeferredItem<Item> STAFF_OF_YGGDRASIL = ITEMS.register("staff_of_yggdrasil",
             () -> new StaffItem(new Item.Properties().stacksTo(1)
                     .attributes(ExtendedSwordItem.createAttributes(new StaffTier(8, -2.5F,
                             new AttributeContainer(AttributeRegistry.MANA_REGEN, .25, Operation.ADD_MULTIPLIED_BASE),
-                            new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, .15,
+                            new AttributeContainer(SkillcastingAttributes.CAST_TIME_REDUCTION, .15,
                                     Operation.ADD_MULTIPLIED_BASE),
-                            new AttributeContainer(AttributeRegistry.CASTING_MOVESPEED, .15,
+                            new AttributeContainer(SkillcastingAttributes.CASTING_MOVESPEED, .15,
                                     Operation.ADD_MULTIPLIED_BASE),
                             new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, .2,
                                     Operation.ADD_MULTIPLIED_BASE),
@@ -97,7 +97,7 @@ public final class ISSESItems {
     public static final DeferredItem<Item> PROSPITIAN_WAND = ITEMS.register("prospitian_wand",
             () -> new SwappableStaffItem(new Item.Properties().stacksTo(1)
                     .attributes(ExtendedSwordItem.createAttributes(new StaffTier(6, -3F,
-                            new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, .15,
+                            new AttributeContainer(SkillcastingAttributes.CAST_TIME_REDUCTION, .15,
                                     Operation.ADD_MULTIPLIED_BASE),
                             new AttributeContainer(AttributeRegistry.HOLY_SPELL_POWER, .2,
                                     Operation.ADD_MULTIPLIED_BASE)))),
@@ -105,7 +105,7 @@ public final class ISSESItems {
     public static final DeferredItem<Item> DERSITE_WAND = ITEMS.register("dersite_wand",
             () -> new SwappableStaffItem(new Item.Properties().stacksTo(1)
                     .attributes(ExtendedSwordItem.createAttributes(new StaffTier(6, -3F,
-                            new AttributeContainer(AttributeRegistry.CASTING_MOVESPEED, .15,
+                            new AttributeContainer(SkillcastingAttributes.CASTING_MOVESPEED, .15,
                                     Operation.ADD_MULTIPLIED_BASE),
                             new AttributeContainer(AttributeRegistry.ENDER_SPELL_POWER, .2,
                                     Operation.ADD_MULTIPLIED_BASE)))),
@@ -132,17 +132,16 @@ public final class ISSESItems {
     public static final DeferredItem<Item> MAGE_GUY = ITEMS.register("mage_guy",
             () -> new SpellBook(6, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)).withSpellbookAttributes(
                     new AttributeContainer(AttributeRegistry.MAX_MANA, 50, Operation.ADD_VALUE)));
-    // TODO update ISS and include item properties
-    public static final DeferredItem<Item> PERFECTLY_UNIQUE_SPELLBOOK = ITEMS.register("perfectly_unique_spellbook",
+    public static final DeferredItem<Item> PERFECTLY_UNIQUE_SPELLBOOK = ITEMS.registerItem("perfectly_unique_spellbook",
             PerfectlyUniqueSpellbook::new);
     public static final DeferredItem<Item> SBURBDB = ITEMS.register("sburbdb",
             () -> new SburbDBSpellbook(4, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     // #endregion Spellbooks
 
     // #region Armory
-    public static final DeferredItem<Item> LEADER_SWORD = ITEMS.register("leader_sword",
-            () -> new MagicSwordItem(MSItemTypes.REGI_TIER, new MSItemProperties().durability(1500)
-                    .attributes(ItemAttributeModifiers.builder()
+    public static final DeferredItem<Item> LEADER_SWORD = ITEMS.registerItem("leader_sword",
+            (p) -> new ExtendedSwordItem(MSItemTypes.REGI_TIER,
+                    ExtendedSwordItem.imbued(p.durability(1500).attributes(ItemAttributeModifiers.builder()
                             .add(Attributes.ATTACK_DAMAGE,
                                     new AttributeModifier(SwordItem.BASE_ATTACK_DAMAGE_ID, 7, Operation.ADD_VALUE),
                                     EquipmentSlotGroup.MAINHAND)
@@ -153,11 +152,8 @@ public final class ISSESItems {
                                     new AttributeModifier(ExtraStuck.modid("leader_sword_holy"), .1f,
                                             Operation.ADD_MULTIPLIED_BASE),
                                     EquipmentSlotGroup.MAINHAND)
-                            .build())
-                    .rarity(Rarity.UNCOMMON),
-                    new SpellDataRegistryHolder[] {
-                            new SpellDataRegistryHolder(SpellRegistry.HEALING_CIRCLE_SPELL, 1),
-                    }));
+                            .build()).rarity(Rarity.UNCOMMON),
+                            new SkillData(SpellRegistry.HEALING_CIRCLE_SPELL, 1))));
     public static final DeferredItem<Item> CAST_GOLD_SHIELD = ITEMS.register("cast_gold_shield",
             () -> new ESShield(
                     new ESShield.Builder().setOther(ISSESItems.PROSPITIAN_WAND).addBlock(ISSESItems::shieldCastSpell)
@@ -172,11 +168,11 @@ public final class ISSESItems {
             () -> new WeaponItem(
                     new WeaponItem.Builder(ESItemTiers.AMETHYST_TIER, 1, -2F).set(MSItemTypes.KNIFE_TOOL)
                             .add(OnHitEffect.backstab(7)).set(ItemRightClickEffect.switchTo(ISSESItems.DERSITE_WAND)),
-                    new MSItemProperties().durability(1200).component(ComponentRegistry.CASTING_IMPLEMENT,
+                    new MSItemProperties().durability(1200).component(SkillcastingDataComponents.CASTING_IMPLEMENT,
                             Unit.INSTANCE)));
-    public static final DeferredItem<Item> LICH_CROWN = ITEMS.register("lich_crown", () -> new LichCrownISS());
-    public static final DeferredItem<Item> NETHER_LICH_CROWN = ITEMS.register("nether_lich_crown",
-            () -> new NetherLichCrownISS());
+    public static final DeferredItem<Item> LICH_CROWN = ITEMS.registerItem("lich_crown", p -> new LichCrownISS(p));
+    public static final DeferredItem<Item> NETHER_LICH_CROWN = ITEMS.registerItem("nether_lich_crown",
+            p -> new NetherLichCrownISS(p));
     public static final DeferredItem<Item> COSMIC_PLAGUE_HELMET = ITEMS.register("cosmic_plague_helmet",
             () -> new CosmicPlagueISS(ArmorItem.Type.HELMET,
                     new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(37))));
@@ -316,23 +312,10 @@ public final class ISSESItems {
      */
     private static boolean shieldCastSpell(LivingShieldBlockEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            Level level = player.level();
-            SpellSelectionManager spellSelectionManager = new SpellSelectionManager(player);
-            SpellSelectionManager.SelectionOption selectionOption = spellSelectionManager.getSelection();
-            if (selectionOption != null && !selectionOption.spellData.equals(SpellData.EMPTY)) {
-                SpellData spellData = selectionOption.spellData;
-                int spellLevel = spellData.getSpell().getLevelFor(spellData.getLevel(), player);
-                ItemStack shield = player.getUseItem();
-                String slot;
-
-                if (player.getMainHandItem().equals(shield)) {
-                    slot = SpellSelectionManager.MAINHAND;
-                } else {
-                    slot = SpellSelectionManager.OFFHAND;
-                }
-
-                if (spellData.getSpell().attemptInitiateCast(shield, spellLevel, level, player,
-                        selectionOption.getCastSource(), true, slot))
+            SkillcastingData data = SkillcastingData.get(player);
+            SkillSelection skillSelection = data.selection();
+            if (!data.isCasting() && skillSelection != null && !skillSelection.isEmpty()) {
+                if (SkillcastingManager.attemptInitiateFromSelection(CasterRef.entity(player)))
                     return true;
             }
         }

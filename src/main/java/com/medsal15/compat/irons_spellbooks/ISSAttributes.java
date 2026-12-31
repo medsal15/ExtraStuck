@@ -7,12 +7,12 @@ import com.medsal15.ExtraStuck;
 import com.medsal15.compat.ESCompatUtils;
 import com.mraof.minestuck.entity.MSAttributes;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 
 public final class ISSAttributes {
     public static List<ItemAttributeModifiers.Entry> ancientVaultOpener() {

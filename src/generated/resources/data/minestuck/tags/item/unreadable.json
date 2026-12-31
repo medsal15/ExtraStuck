@@ -21,6 +21,18 @@
     {
       "id": "irons_spellbooks:eldritch_manuscript",
       "required": false
+    },
+    {
+      "id": "irons_spellbooks:dead_king_phylactery_shard",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:dead_king_phylactery",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spider_egg",
+      "required": false
     }
   ]
 }

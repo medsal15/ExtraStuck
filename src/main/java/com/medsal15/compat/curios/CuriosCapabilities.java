@@ -98,7 +98,7 @@ public class CuriosCapabilities {
                     SlotContext slotContext, ResourceLocation id) {
                 Multimap<Holder<Attribute>, AttributeModifier> map = LinkedHashMultimap.create();
                 if (ESCompatUtils.isLoaded("irons_spellbooks")) {
-                    map.put(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.ICE_SPELL_POWER,
+                    map.put(io.redspace.ironsspellbooks.registries.AttributeRegistry.ICE_SPELL_POWER,
                             new AttributeModifier(ExtraStuck.modid("frost_ring_frost_spell_power"), .1f,
                                     Operation.ADD_MULTIPLIED_BASE));
                 }
@@ -115,7 +115,7 @@ public class CuriosCapabilities {
                     SlotContext slotContext, ResourceLocation id) {
                 Multimap<Holder<Attribute>, AttributeModifier> map = LinkedHashMultimap.create();
                 if (ESCompatUtils.isLoaded("irons_spellbooks")) {
-                    map.put(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.FIRE_SPELL_POWER,
+                    map.put(io.redspace.ironsspellbooks.registries.AttributeRegistry.FIRE_SPELL_POWER,
                             new AttributeModifier(ExtraStuck.modid("fire_ring_fire_spell_power"), .1f,
                                     Operation.ADD_MULTIPLIED_BASE));
                 }
@@ -132,10 +132,10 @@ public class CuriosCapabilities {
                     SlotContext slotContext, ResourceLocation id) {
                 Multimap<Holder<Attribute>, AttributeModifier> map = LinkedHashMultimap.create();
                 if (ESCompatUtils.isLoaded("irons_spellbooks")) {
-                    map.put(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.FIRE_SPELL_POWER,
+                    map.put(io.redspace.ironsspellbooks.registries.AttributeRegistry.FIRE_SPELL_POWER,
                             new AttributeModifier(ExtraStuck.modid("thermal_ring_fire_spell_power"), .1f,
                                     Operation.ADD_MULTIPLIED_BASE));
-                    map.put(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.ICE_SPELL_POWER,
+                    map.put(io.redspace.ironsspellbooks.registries.AttributeRegistry.ICE_SPELL_POWER,
                             new AttributeModifier(ExtraStuck.modid("thermal_ring_ice_spell_power"), .1f,
                                     Operation.ADD_MULTIPLIED_BASE));
                 }
